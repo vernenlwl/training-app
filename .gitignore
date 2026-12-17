@@ -1,0 +1,13 @@
+# Read-only copy of the old app and data: never commit
+reference/
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets and local env
+.env*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
