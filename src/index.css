@@ -1,0 +1,184 @@
+/* Base styles for an iPhone home-screen app. Every screen inherits these. */
+
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 17px; /* iOS body text size */
+  line-height: 1.4;
+
+  /* Colours follow the phone's light/dark setting */
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --text: #000000;
+  --muted: #6c6c70;
+  --border: #d1d1d6;
+  --accent: #0a84ff;
+  --accent-text: #ffffff;
+  --pressed: rgba(0, 0, 0, 0.08);
+
+  --tap: 44px; /* Apple's minimum tap target */
+  --gap: 16px;
+  --radius: 12px;
+
+  /* Distance from the screen edges the notch, rounded corners and home bar need */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --text: #ffffff;
+    --muted: #98989f;
+    --border: #38383a;
+    --pressed: rgba(255, 255, 255, 0.12);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  /* No rubber-band bounce of the whole page */
+  overscroll-behavior: none;
+  /* Keep text size fixed when the phone rotates */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* No grey flash on tap; we draw our own pressed state */
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* Tappable things: big enough, instant (no double-tap zoom delay), no accidental text selection */
+button,
+a,
+[role='button'],
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'] {
+  font: inherit;
+  color: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 16px or more stops iOS zooming in when a field is tapped */
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: max(16px, 1rem);
+  min-height: var(--tap);
+}
+
+/* ---- Layout: header, scrolling content, bottom action bar ---- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 640px; /* on desktop: same layout, centred */
+  margin: 0 auto;
+}
+
+.app-header {
+  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + var(--gap)) 12px
+    calc(var(--safe-left) + var(--gap));
+}
+
+.app-header h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: 0 calc(var(--safe-right) + var(--gap)) var(--gap)
+    calc(var(--safe-left) + var(--gap));
+}
+
+.app-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px calc(var(--safe-right) + var(--gap)) calc(var(--safe-bottom) + 12px)
+    calc(var(--safe-left) + var(--gap));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.app-actions .btn {
+  flex: 1;
+}
+
+/* ---- Building blocks ---- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--gap);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn {
+  min-height: var(--tap);
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 80ms ease, opacity 80ms ease;
+}
+
+/* Visible feedback the moment a finger lands */
+.btn:active {
+  transform: scale(0.97);
+  background: var(--pressed);
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:active {
+  background: var(--accent);
+  opacity: 0.8;
+}
